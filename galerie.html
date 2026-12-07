@@ -59,7 +59,7 @@
     .leaf.turning .face:not(.empty)::after{animation:turnShade 1000ms ease-in-out}
     @keyframes turnShade{50%{background-color:rgba(20,20,20,.07)}}
 
-    .photo{margin:0;position:absolute;inset:4% 5%;display:grid;place-items:center;cursor:zoom-in}
+    .photo{margin:0;position:absolute;inset:4% 5%;display:grid;grid-template:minmax(0,100%) / minmax(0,100%);place-items:center;cursor:zoom-in}
     .photo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;opacity:0;transition:opacity 500ms ease}
     .photo img.loaded{opacity:1}
     .photo:focus-visible{outline:1px solid var(--accent);outline-offset:6px}
