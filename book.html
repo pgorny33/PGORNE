@@ -47,7 +47,10 @@
     input:focus,select:focus,textarea:focus{border-color:var(--accent);}
     .button{width:100%;margin-top:34px;border:0;background:var(--ink);color:var(--paper);padding:22px;font-size:12px;letter-spacing:.34em;text-transform:uppercase;cursor:pointer;}
     .button:hover{background:var(--accent);}
-    .location{text-align:center;margin-top:54px;font-family:"ALMilano",Arial,sans-serif;font-size:12px;letter-spacing:.34em;text-transform:uppercase;}
+    .location{text-align:center;margin-top:0;font-family:"ALMilano",Arial,sans-serif;font-size:12px;letter-spacing:.34em;text-transform:uppercase;}
+    .footer-seal{width:78px;height:78px;margin:54px auto 24px;background-color:var(--accent);-webkit-mask:url("/assets/pgorne-circle-logo.png") center/contain no-repeat;mask:url("/assets/pgorne-circle-logo.png") center/contain no-repeat;animation:circleSpin 22s linear infinite;will-change:transform;}
+    @keyframes circleSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){.footer-seal{animation:none;}}
     @media (max-width: 900px){
       .back{position:absolute;top:20px;left:22px;}
       .hero{grid-template-columns:1fr;min-height:auto;}
@@ -100,9 +103,11 @@
         </div>
         <button class="button" type="submit">Request Appointment</button>
       </form>
+      <div class="footer-seal" aria-hidden="true"></div>
       <div class="location">New York City &nbsp; • &nbsp; By Appointment</div>
     </section>
   </main>
   <script src="/assets/menu.js" defer></script>
+  <script src="/assets/cursor.js" defer></script>
 </body>
 </html>

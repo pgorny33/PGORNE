@@ -14,15 +14,20 @@
     p{max-width:560px;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.9;margin:0 auto 36px;}
     a{color:var(--ink);text-decoration:none;text-transform:uppercase;letter-spacing:.16em;font-size:12px;}
     a:hover{color:var(--accent);}
+    .circle-seal{width:96px;height:96px;margin:0 auto 28px;background-color:var(--accent);-webkit-mask:url("/assets/pgorne-circle-logo.png") center/contain no-repeat;mask:url("/assets/pgorne-circle-logo.png") center/contain no-repeat;animation:circleSpin 20s linear infinite;will-change:transform}
+    @keyframes circleSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){.circle-seal{animation:none}}
   </style>
 </head>
 <body>
   <main>
     <div>
+      <div class="circle-seal" aria-hidden="true"></div>
       <h1>Thank You</h1>
       <p>Your appointment request has been received. We will be in touch shortly to arrange your consultation.</p>
       <a href="/">Return</a>
     </div>
   </main>
+  <script src="/assets/cursor.js" defer></script>
 </body>
 </html>
