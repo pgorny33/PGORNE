@@ -89,6 +89,8 @@
 
     .site-footer{text-align:center;padding:0 24px 82px}
     .site-footer p{margin:0;font-size:11px;letter-spacing:.22em;line-height:1.8;text-transform:uppercase}
+    .footer-seal{width:78px;height:78px;margin:0 auto 24px;background-color:var(--accent);-webkit-mask:url("/assets/pgorne-circle-logo.png") center/contain no-repeat;mask:url("/assets/pgorne-circle-logo.png") center/contain no-repeat;animation:circleSpin 22s linear infinite;will-change:transform}
+    @keyframes circleSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
     .reveal{opacity:0;transform:translateY(18px);transition:opacity 700ms ease,transform 700ms ease}
     .reveal.visible{opacity:1;transform:none}
@@ -111,6 +113,7 @@
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       .reveal{opacity:1;transform:none;transition:none}
+      .footer-seal{animation:none}
     }
   </style>
 </head>
@@ -157,6 +160,7 @@
   </main>
 
   <footer class="site-footer">
+    <div class="footer-seal" aria-hidden="true"></div>
     <p>PGORNE&nbsp;&nbsp;•&nbsp;&nbsp;New York&nbsp;&nbsp;•&nbsp;&nbsp;2019—Present</p>
   </footer>
 
