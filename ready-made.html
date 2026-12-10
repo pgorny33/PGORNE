@@ -18,8 +18,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root{--paper:#f3efe8;--ink:#141414;--accent:#6B3529;}
+    *{box-sizing:border-box;}
     html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:Arial, Helvetica, sans-serif;}
-    main{min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px;}
+    main{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:32px 24px;}
     h1{font-family:Georgia,"Times New Roman",serif;font-size:38px;font-weight:400;line-height:1.1;letter-spacing:.02em;margin:0 0 24px;}
     p{max-width:560px;font-size:18px;line-height:1.9;text-align:center;margin:0 auto 58px;}
     .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -40,6 +41,7 @@
     a:hover{color:var(--accent);}
     .circle-seal{width:116px;height:116px;margin:0 auto 30px;background-color:var(--accent);-webkit-mask:url("/assets/pgorne-circle-logo.png") center/contain no-repeat;mask:url("/assets/pgorne-circle-logo.png") center/contain no-repeat;animation:circleSpin 20s linear infinite;will-change:transform}
     @keyframes circleSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @media (max-width:760px){.newsletter input[type="email"]{font-size:16px;}}
     @media (prefers-reduced-motion:reduce){.circle-seal{animation:none}}
   </style>
 </head>

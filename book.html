@@ -52,7 +52,7 @@
     @keyframes circleSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
     @media (prefers-reduced-motion:reduce){.footer-seal{animation:none;}}
     @media (max-width: 900px){
-      .back{position:absolute;top:20px;left:22px;}
+      .back{position:static;display:inline-block;padding:20px 22px 16px;opacity:1;}
       .hero{grid-template-columns:1fr;min-height:auto;}
       .photo{min-height:0;aspect-ratio:16 / 10;}
       .copy{padding:56px 28px 44px;}
@@ -61,6 +61,7 @@
       .num{font-size:32px;}
       .form-section{padding:52px 28px 44px;}
       .grid{grid-template-columns:1fr;gap:24px;}
+      input,select,textarea{font-size:16px;}
     }
     @media (min-width: 901px){
       .photo{position:sticky;top:0;align-self:start;height:100vh;height:100svh;min-height:0;display:flex;align-items:center;justify-content:center;padding:72px 0 40px;background:var(--paper);overflow:visible;}
