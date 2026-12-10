@@ -106,12 +106,16 @@
     .close{position:fixed;top:28px;right:32px;appearance:none;border:0;background:transparent;letter-spacing:.18em;color:var(--ink);cursor:pointer;font-size:12px;text-transform:uppercase;}
 
 
-    /* Mobile: preserve the full logo animation instead of cropping it.
-       The surrounding page background uses the same luxury ivory, so the extra vertical space feels intentional. */
+    /* Mobile: preserve the full logo animation while softly feathering the video edges into the page paper. */
     @media (max-width: 799px) and (orientation: portrait){
       .video-frame{
         width:100vw;
         height:calc(100vw / var(--video-ratio));
+      }
+      .video-frame video{
+        transform:scale(1.015);
+        -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+        mask-image:linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
       }
       .accent{
         animation:accentLiftMobile 7s ease-in-out infinite;
