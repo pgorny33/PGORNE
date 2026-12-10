@@ -79,6 +79,9 @@
     .newsletter button:disabled{opacity:.5;cursor:wait}
     .newsletter-status{flex:0 0 100%;max-width:none;min-height:1.4em;margin:0;font-size:11px;line-height:1.4;letter-spacing:.04em}
     .colophon .newsletter-status{font-size:11px;letter-spacing:.04em;text-transform:none}
+    .colophon .return-cover{appearance:none;border:0;border-bottom:1px solid currentColor;background:transparent;color:var(--ink);margin-top:24px;padding:6px 0;font:10px Arial,Helvetica,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:color 200ms ease}
+    .colophon .return-cover:hover,.colophon .return-cover:focus-visible{color:var(--accent)}
+    .colophon .return-cover:focus-visible{outline:1px solid var(--accent);outline-offset:6px}
     .newsletter.is-done .newsletter-field,.newsletter.is-done button{display:none}
     .cover{position:absolute;inset:0}
     .cover img{display:block;width:100%;height:100%;object-fit:cover}
@@ -264,6 +267,7 @@
           <button type="submit">Subscribe</button>
           <p class="newsletter-status" role="status" aria-live="polite"></p>
         </form>
+        <button type="button" class="return-cover" data-return-cover>Return to Cover</button>
       </div>
   </template>
 
@@ -310,6 +314,10 @@
         node.addEventListener('keydown', (event) => {
           if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(image); }
         });
+      }
+      const returnBtn = node.querySelector('[data-return-cover]');
+      if (returnBtn) {
+        returnBtn.addEventListener('click', returnToCover);
       }
       return face;
     }
@@ -389,7 +397,10 @@
         if (node.getAttribute('role') === 'button') node.tabIndex = on ? 0 : -1;
       });
       prevButton.disabled = zonePrev.disabled = spread === 0;
-      nextButton.disabled = zoneNext.disabled = spread === maxSpread();
+      const atEnd = spread === maxSpread();
+      nextButton.disabled = zoneNext.disabled = false;
+      nextButton.textContent = atEnd ? 'Cover' : 'Next';
+      nextButton.setAttribute('aria-label', atEnd ? 'Return to front cover' : 'Next page');
       const photos = visible.filter((index) => index >= 1 && index <= photoCount);
       counter.textContent = photos.length
         ? `${photos.join(' — ')} / ${photoCount}`
@@ -399,7 +410,17 @@
 
     let turnSeq = 0;
 
+    function returnToCover() {
+      if (spread === 0) return;
+      spread = 0;
+      render(false);
+    }
+
     function turn(direction) {
+      if (direction > 0 && spread === maxSpread()) {
+        returnToCover();
+        return;
+      }
       const target = spread + direction;
       if (target < 0 || target > maxSpread()) return;
       const turned = direction > 0 ? leaves[spread] : leaves[spread - 1];
